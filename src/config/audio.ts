@@ -23,4 +23,20 @@ export const PRELOADED_AUDIO: PreloadedAudio[] = [
     label: 'Sit Comfortably (EN)',
     src: '/assets/audio/intro-sit-comfortable-en.mp3',
   },
+  {
+    label: 'Numerosity Intro Context (EN)',
+    src: '/assets/audio/intro_num_consent_en.mp3',
+  },
+  {
+    label: 'Numerosity Intro Requirements (EN)',
+    src: '/assets/audio/intro_num_reqs_en.mp3',
+  },
+  {
+    label: 'Numerosity Intro Context (FR)',
+    src: '/assets/audio/intro_num_consent_fr.mp3',
+  },
+  {
+    label: 'Numerosity Intro Requirements (fr)',
+    src: '/assets/audio/intro_num_reqs_fr.mp3',
+  },
 ];
