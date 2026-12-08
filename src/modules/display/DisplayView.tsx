@@ -17,6 +17,7 @@ import i18n from '@/config/i18n';
 
 import { AudioNarration } from '../audio/AudioNarration';
 import { AudioNarrationControls } from '../audio/AudioNarrationControls';
+import { preloadNarration } from '../audio/preloadNarration';
 import { useSettings } from '../context/SettingsContext';
 import useUserAnswers from '../context/UserAnswersContext';
 import CheckboxBlock from './components/CheckboxBlock';
@@ -51,6 +52,11 @@ const DisplayView: FC = () => {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settings.language]);
+
+  // Download all narration clips of this display in the background
+  useEffect(() => {
+    preloadNarration(pages.map((p) => p.audioSrc));
+  }, [pages]);
 
   // Play audio when page changes, stop on cleanup
   useEffect(() => {

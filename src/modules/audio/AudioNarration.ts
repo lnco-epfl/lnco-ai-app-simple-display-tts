@@ -1,3 +1,5 @@
+import { resolveNarrationSrc } from './preloadNarration';
+
 export type AudioNarrationState = 'idle' | 'playing' | 'paused';
 
 export class AudioNarration {
@@ -43,7 +45,7 @@ export class AudioNarration {
     this.cleanup();
 
     this.audioLastSrc = src;
-    this.audio = new Audio(src);
+    this.audio = new Audio(resolveNarrationSrc(src));
     this.audio.volume = this.audioVolume;
     this.audio.playbackRate = this.audioSpeed;
 
